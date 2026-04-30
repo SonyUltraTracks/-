@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стоп-выгорание | Тимур Сафаров</title>
+
+    <!-- Фавиконка -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧘</text></svg>">
+
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <!-- Холст для частиц -->
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="container">
+
+        <!-- Шапка -->
+        <div class="header">
+            <img src="images/some.png" alt="Логотип" class="logo">
+            <h1>Стоп-выгорание</h1>
+            <p class="subtitle">Помощь при учебном стрессе для старшеклассников</p>
+            <span class="author">Автор: Тимур Сафаров</span>
+        </div>
+
+        <!-- Тест -->
+        <div class="card quiz-box" id="quiz">
+            <h2>📋 Тест на эмоциональное выгорание</h2>
+            <p class="quiz-subtitle">Оцените по шкале, насколько каждое утверждение вам подходит</p>
+
+            <div class="question">
+                <p>1. Чувствуете ли вы постоянную усталость, даже после сна?</p>
+                <label><input type="radio" name="q1" value="2"> Часто</label>
+                <label><input type="radio" name="q1" value="1"> Иногда</label>
+                <label><input type="radio" name="q1" value="0"> Нет</label>
+            </div>
+            <div class="question">
+                <p>2. Стала ли учёба безразличной, пропал интерес?</p>
+                <label><input type="radio" name="q2" value="2"> Часто</label>
+                <label><input type="radio" name="q2" value="1"> Иногда</label>
+                <label><input type="radio" name="q2" value="0"> Нет</label>
+            </div>
+            <div class="question">
+                <p>3. Появилась ли раздражительность по мелочам?</p>
+                <label><input type="radio" name="q3" value="2"> Часто</label>
+                <label><input type="radio" name="q3" value="1"> Иногда</label>
+                <label><input type="radio" name="q3" value="0"> Нет</label>
+            </div>
+            <div class="question">
+                <p>4. Часто ли вы откладываете дела на потом?</p>
+                <label><input type="radio" name="q4" value="2"> Часто</label>
+                <label><input type="radio" name="q4" value="1"> Иногда</label>
+                <label><input type="radio" name="q4" value="0"> Нет</label>
+            </div>
+            <div class="question">
+                <p>5. Чувствуете ли вы, что сил больше нет, а отдых не помогает?</p>
+                <label><input type="radio" name="q5" value="2"> Часто</label>
+                <label><input type="radio" name="q5" value="1"> Иногда</label>
+                <label><input type="radio" name="q5" value="0"> Нет</label>
+            </div>
+            <div class="question">
+                <p>6. Трудно ли сосредоточиться, информация не усваивается?</p>
+                <label><input type="radio" name="q6" value="2"> Часто</label>
+                <label><input type="radio" name="q6" value="1"> Иногда</label>
+                <label><input type="radio" name="q6" value="0"> Нет</label>
+            </div>
+            <div class="question">
+                <p>7. Чувствуете ли вы себя эмоционально опустошённым?</p>
+                <label><input type="radio" name="q7" value="2"> Часто</label>
+                <label><input type="radio" name="q7" value="1"> Иногда</label>
+                <label><input type="radio" name="q7" value="0"> Нет</label>
+            </div>
+            <div class="question">
+                <p>8. Отдаляетесь ли вы от друзей и семьи?</p>
+                <label><input type="radio" name="q8" value="2"> Часто</label>
+                <label><input type="radio" name="q8" value="1"> Иногда</label>
+                <label><input type="radio" name="q8" value="0"> Нет</label>
+            </div><button class="btn btn-primary" onclick="calculateBurnout()">🔍 Узнать результат</button>
+            <button class="btn btn-reset" onclick="resetQuiz()">↺ Сбросить</button>
+        </div>
+
+        <!-- Результат -->
+        <div class="result" id="resultBlock">
+            <h3 id="resultTitle"></h3>
+            <span class="level-badge" id="resultBadge"></span>
+            <div class="bar-container">
+                <div class="bar-fill" id="resultBar" style="width: 0%;"></div>
+            </div>
+            <p style="font-size: 1.1em; margin-bottom: 8px;" id="resultText"></p>
+            <p style="color: #a0a0b8;" id="resultAdvice"></p>
+        </div>
+
+        <!-- Памятка -->
+        <div class="card memo">
+            <h2 style="text-align:center; margin-bottom:24px;">📌 Памятка «Стоп-выгорание»</h2>
+
+            <div class="memo-block">
+                <h3>🚑 Скорая помощь здесь и сейчас</h3>
+                <ul>
+                    <li><strong>Дыхание по квадрату:</strong> вдох (4 сек) – задержка (4) – выдох (4) – задержка (4)</li>
+                    <li>Умойтесь холодной водой — это перезагружает нервную систему</li>
+                    <li>Выйдите из комнаты на 2 минуты, смените обстановку</li>
+                </ul>
+            </div>
+
+            <div class="memo-block">
+                <h3>📅 Ежедневные привычки</h3>
+                <ul>
+                    <li>Спите не меньше 7–8 часов в полной темноте</li>
+                    <li>Метод Pomodoro: 25 минут работы — 5 минут отдыха</li>
+                    <li>1 час в день посвящайте хобби (не учёбе!)</li>
+                    <li>Уберите телефон за 30 минут до сна</li>
+                </ul>
+            </div>
+
+            <div class="memo-block">
+                <h3>🧩 Если стало совсем тяжело</h3>
+                <ul>
+                    <li>Поговорите с родителями: «Мне нужна помощь, я перегружен»</li>
+                    <li>Обратитесь к школьному психологу — это нормально</li>
+                    <li>Горячая линия: <strong>8-800-2000-122</strong> (бесплатно, анонимно)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 · Проект <span>Тимура Сафарова</span> · Синдром эмоционального выгорания у старшеклассников
+        </div>
+    </div>
+
+    <script>
+        // ===== АНИМИРОВАННЫЕ ЧАСТИЦЫ =====
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.hue = Math.random() < 0.5 ? 260 : 160;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 50%, 70%, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i =0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(127, 90, 240, ${0.06 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== ЛОГИКА ТЕСТА =====
+        function calculateBurnout() {
+            let score = 0;
+            const total = 8;
+            const maxScore = total * 2;
+            for (let i = 1; i <= total; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) { score += parseInt(selected.value); }
+                else { alert(`Ответьте на вопрос ${i}, пожалуйста.`); return; }
+            }
+            const percent = Math.round((score / maxScore) * 100);
+            let title, badgeText, badgeClass, barClass, text, advice;
+
+            if (percent <= 20) {
+                title = '✅ Всё в порядке';
+                badgeText = 'Низкий уровень';
+                badgeClass = 'level-good';
+                barClass = 'good';
+                text = `Выгорание: ${percent}% — признаков нет.`;
+                advice = 'Вы отлично справляетесь. Сохраняйте баланс между учёбой и отдыхом.';
+            } else if (percent <= 45) {
+                title = '⚡ Лёгкое напряжение';
+                badgeText = 'Умеренный уровень';
+                badgeClass = 'level-warn';
+                barClass = 'warn';
+                text = `Выгорание: ${percent}% — есть симптомы стресса.`;
+                advice = 'Добавьте прогулки, спорт и хобби в расписание. Следите за сном.';
+            } else if (percent <= 70) {
+                title = '⚠️ Зона риска';
+                badgeText = 'Выраженный уровень';
+                badgeClass = 'level-danger';
+                barClass = 'danger';
+                text = `Выгорание: ${percent}% — эмоциональное истощение.`;
+                advice = 'Снизьте нагрузку, используйте техники релаксации. Поговорите с близкими.';
+            } else {
+                title = '🆘 Требуется помощь';
+                badgeText = 'Высокий уровень';
+                badgeClass = 'level-danger';
+                barClass = 'danger';
+                text = `Выгорание: ${percent}% — состояние требует внимания.`;
+                advice = 'Срочно пересмотрите нагрузку. Обратитесь к психологу или на линию 8-800-2000-122.';
+            }
+
+            document.getElementById('resultTitle').textContent = title;
+            const badge = document.getElementById('resultBadge');
+            badge.textContent = badgeText;
+            badge.className = 'level-badge ' + badgeClass;
+            document.getElementById('resultText').textContent = text;
+            document.getElementById('resultAdvice').textContent = advice;
+            const bar = document.getElementById('resultBar');
+            bar.style.width = percent + '%';
+            bar.className = 'bar-fill ' + barClass;
+            const block = document.getElementById('resultBlock');
+            block.style.display = 'block';
+            setTimeout(() => { block.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('resultBlock').style.display = 'none';document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
